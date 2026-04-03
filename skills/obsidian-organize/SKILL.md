@@ -25,7 +25,7 @@ This skill requires `.vault-config.md` in the vault root. If missing, invoke
 
 - User invokes `/obsidian-organize`
 - User asks to "clean up", "organize", "summarize", or "consolidate" notes
-- User asks to triage Temporary or reorganize specific folders
+- User asks to triage inbox/scratch folders or reorganize specific folders
 
 ## Flow
 
@@ -52,12 +52,12 @@ If config is missing or corrupted, stop and invoke `obsidian-discover`.
 ## Step 2: Determine Scope
 
 **User-specified scope:**
-- "Clean up Temporary" → scan only `Temporary/`
+- "Clean up my inbox" → scan the folder marked as scratch/inbox in config
 - "Summarize this note" → single note
-- "Organize my Team notes" → scan `Team/`
+- "Organize my meeting notes" → scan the relevant folder from config
 
 **Default scope (no specific request):**
-- Scan `Temporary/` for untriaged notes
+- Scan folders marked as scratch/inbox in config for untriaged notes
 - Scan other folders for notes that could be consolidated or summarized
 - Use `get_recent_notes` to prioritize recently modified notes
 
@@ -86,29 +86,29 @@ Present ALL proposed changes in a single plan. Group by action type:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 MOVE (wrong folder → right folder)
-  1. "Temporary/deploy-notes.md" → "Docs/Deploy Process.md"
+  1. "Inbox/deploy-notes.md" → "Projects/Deploy Process.md"
      Rephrase: clean up raw dump into structured doc (detailed)
 
 MERGE (duplicated context)
-  2. "Team/alice-march-5.md" + "Team/alice-march-12.md" → "Team/Alice.md"
+  2. "People/alice-march-5.md" + "People/alice-march-12.md" → "People/Alice.md"
      Summarize: 2 meetings → crisp summary, key decisions preserved
 
 SPLIT (one note → multiple destinations)
-  3. "SOR/2026-03-28.md"
-     → Action items appended to "Team/Alice.md", "Team/Bob.md"
-     → Project updates linked to "Docs/Project X.md"
+  3. "Meetings/2026-03-28.md"
+     → Action items appended to "People/Alice.md", "People/Bob.md"
+     → Project updates linked to "Projects/Project X.md"
 
 SUMMARIZE (too verbose for detail level)
-  4. "Onboarding/week-1-notes.md"
+  4. "Meetings/kickoff-notes.md"
      Crisp: 2000 words → ~300 words, key takeaways only
 
 LINK (missing connections)
-  5. Add [[Deploy Process]] link to "Docs/Infrastructure.md"
+  5. Add [[Deploy Process]] link to "Projects/Infrastructure.md"
 
 ⚠️  DECISIONS NEEDED
-  6. "Temporary/random-idea.md" — content unclear.
-     Options: (a) Move to Docs  (b) Keep in Temporary  (c) Delete
-  7. "Team/old-standup-notes.md" — last modified 60 days ago.
+  6. "Inbox/random-idea.md" — content unclear.
+     Options: (a) Move to Projects  (b) Keep in Inbox  (c) Delete
+  7. "People/old-standup-notes.md" — last modified 60 days ago.
      This contains specific technical context about API migration.
      Options: (a) Summarize and keep  (b) Archive to _trash
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -180,9 +180,9 @@ After all changes are complete, call `rebuild_index` once.
 
 ```
 Done. 5 actions completed:
-  ✓ Moved 1 note (Temporary → Docs)
-  ✓ Merged 2 notes into Team/Alice.md
-  ✓ Split action items from SOR/2026-03-28.md → 2 team notes
+  ✓ Moved 1 note (Inbox → Projects)
+  ✓ Merged 2 notes into People/Alice.md
+  ✓ Split action items from Meetings/2026-03-28.md → 2 people notes
   ✓ Summarized 1 note (2000 → 280 words)
   ✓ Added 1 link
 
@@ -190,7 +190,7 @@ Backups in _trash/:
   - deleted-20260403-141023-deploy-notes.md
   - deleted-20260403-141024-alice-march-5.md
   - deleted-20260403-141024-alice-march-12.md
-  - deleted-20260403-141025-week-1-notes.md
+  - deleted-20260403-141025-kickoff-notes.md
 ```
 
 ## Summarization Guidelines
